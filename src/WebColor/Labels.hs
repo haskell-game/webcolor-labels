@@ -40,7 +40,7 @@ Therefore, it's likely that you want to write an instance that looks like this:
 data RGBA = MkRGBA { red :: `Word8`, green :: `Word8`, blue :: `Word8`, alpha :: `Word8` }
 
 instance `IsWebColorAlpha` s => `IsLabel` s RGBA where
-  `fromLabel` = `webColorAlpha` @s \r g b a ->
+  `fromLabel` = `webColorAlpha` @s \\r g b a ->
       MkRGBA { red = r, green = g, blue = b, alpha = a }
 @
 
@@ -50,7 +50,7 @@ Or this in case your type doesn't have an alpha channel:
 data RGB = MkRGB { red :: `Word8`, green :: `Word8`, blue :: `Word8` }
 
 instance `IsWebColor` s => `IsLabel` s RGB where
-  `fromLabel` = `webColor` @s \r g b ->
+  `fromLabel` = `webColor` @s \\r g b ->
       MkRGB { red = r, green = g, blue = b }
 @
 
@@ -64,7 +64,7 @@ data Color
   | MkRGBA { red :: `Word8`, green :: `Word8`, blue :: `Word8`, alpha :: `Word8` }
 
 instance `IsWebColorAlpha` s => `IsLabel` s RGBA where
-  `fromLabel` = `webColorAlpha` @s \r g b a ->
+  `fromLabel` = `webColorAlpha` @s \\r g b a ->
       if a `==` 255
         then MkRGB { red = r, green = g, blue = b }
         else MkRGBA { red = r, green = g, blue = b, alpha = a }
